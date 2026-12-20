@@ -1,1 +1,503 @@
 
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Buku digital Jejak Plagiarisme">
+  <meta name="theme-color" content="#0b1020">
+  <title>Jejak Plagiarisme — Buku Digital</title>
+
+  <!-- BOOTSTRAP 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #10172a;
+      --muted: #68738a;
+      --night: #0b1020;
+      --night-2: #111a31;
+      --paper: #f5f7fb;
+      --white: #ffffff;
+      --teal: #5ce1c2;
+      --lime: #d5ff78;
+      --violet: #a99aff;
+      --line: #e6eaf1;
+      --shadow: 0 18px 55px rgba(15,23,42,.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* READING PROGRESS */
+    .reading-progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      height: 4px;
+      width: 0;
+      z-index: 2000;
+      background: linear-gradient(
+        90deg,
+        var(--teal),
+        var(--lime),
+        var(--violet)
+      );
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(11,16,32,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: -.04em;
+      color: #fff !important;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      border-radius: 10px;
+      color: var(--night);
+      background: linear-gradient(135deg,var(--teal),var(--lime));
+      margin-right: 9px;
+      font-weight: 900;
+    }
+
+    .nav-link {
+      color: rgba(255,255,255,.72) !important;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      color: var(--lime) !important;
+    }
+
+    .btn-glow {
+      background: linear-gradient(135deg,var(--teal),var(--lime));
+      color: #0a1422;
+      border: 0;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: .68rem 1.1rem;
+      box-shadow: 0 8px 24px rgba(92,225,194,.18);
+    }
+
+    .btn-glow:hover {
+      color: #0a1422;
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      background:
+        radial-gradient(circle at 78% 25%, rgba(169,154,255,.23), transparent 27%),
+        radial-gradient(circle at 12% 85%, rgba(92,225,194,.15), transparent 26%),
+        linear-gradient(135deg,#0b1020 0%,#111a31 68%,#17213b 100%);
+      color: #fff;
+      padding: clamp(5.5rem,10vw,8.5rem) 0 5.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      right: -160px;
+      top: -200px;
+      box-shadow:
+        0 0 0 45px rgba(255,255,255,.018),
+        0 0 0 90px rgba(255,255,255,.014);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .45rem .8rem;
+      color: var(--teal);
+      border: 1px solid rgba(92,225,194,.28);
+      background: rgba(92,225,194,.08);
+      border-radius: 999px;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: .98;
+      font-size: clamp(3.3rem,7.2vw,6.4rem);
+      margin: 1.5rem 0 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--teal);
+    }
+
+    .hero-subtitle {
+      color: rgba(255,255,255,.74);
+      max-width: 600px;
+      line-height: 1.8;
+      font-size: clamp(1rem,1.5vw,1.15rem);
+    }
+
+    .hero-meta {
+      color: rgba(255,255,255,.55);
+      font-size: .83rem;
+    }
+
+    /* BOOK COVER */
+    .cover-stage {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-glow {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: rgba(92,225,194,.16);
+      filter: blur(48px);
+    }
+
+    .book-cover {
+      position: relative;
+      width: min(290px,75vw);
+      min-height: 385px;
+      padding: 2rem 1.75rem;
+      border-radius: 8px 18px 18px 8px;
+      overflow: hidden;
+      transform: rotate(5deg);
+      color: #fff;
+      background: linear-gradient(
+        155deg,#1b3151 0%,#101a30 60%,#152a3c 100%
+      );
+      box-shadow: 25px 28px 55px rgba(0,0,0,.38);
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgba(92,225,194,.4);
+      border-radius: 50%;
+      right: -95px;
+      top: 80px;
+      box-shadow:
+        0 0 0 22px rgba(92,225,194,.035),
+        0 0 0 48px rgba(92,225,194,.025);
+    }
+
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(135deg,var(--teal),var(--lime));
+      border-radius: 40% 60% 65% 35%;
+      right: 25px;
+      bottom: 35px;
+      opacity: .88;
+      transform: rotate(-25deg);
+    }
+
+    .cover-kicker {
+      font-size: .6rem;
+      letter-spacing: .24em;
+      color: var(--teal);
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display',serif;
+      font-size: 2.65rem;
+      font-weight: 800;
+      line-height: .96;
+      letter-spacing: -.05em;
+      margin-top: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-desc {
+      color: rgba(255,255,255,.72);
+      font-size: .72rem;
+      line-height: 1.6;
+      max-width: 170px;
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-author {
+      position: absolute;
+      bottom: 25px;
+      left: 28px;
+      z-index: 2;
+      font-size: .65rem;
+      letter-spacing: .13em;
+      font-weight: 800;
+    }
+
+    .cover-spine {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 12px;
+      background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.14),
+        rgba(0,0,0,.2)
+      );
+    }
+
+    .floating-note {
+      position: absolute;
+      right: 0;
+      bottom: 28px;
+      z-index: 3;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(17,26,49,.8);
+      backdrop-filter: blur(14px);
+      color: #fff;
+      padding: .9rem 1.05rem;
+      border-radius: 16px;
+      transform: rotate(-5deg);
+      box-shadow: var(--shadow);
+      font-size: .78rem;
+    }
+
+    .floating-note strong {
+      color: var(--lime);
+      display: block;
+      font-size: 1rem;
+    }
+
+    /* STATISTICS */
+    .stat-strip {
+      margin-top: -1.5rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid rgba(16,23,42,.06);
+      border-radius: 18px;
+      padding: 1.15rem 1.3rem;
+      height: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display',serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #132039;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: .8rem;
+      margin-top: .35rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+
+    <a class="navbar-brand" href="#beranda">
+      <span class="brand-mark">J</span>
+      JEJAK<span style="color:var(--teal)">.</span>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item">
+          <a class="nav-link" href="#tentang">Tentang Buku</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#daftar-isi">Daftar Isi</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#referensi">Referensi</a>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <button class="btn btn-glow btn-sm"
+            onclick="window.print()">
+            Cetak / Simpan PDF ↗
+          </button>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- HERO / SAMPUL -->
+<header class="hero" id="beranda">
+  <div class="container position-relative" style="z-index:1">
+    <div class="row align-items-center g-4">
+
+      <div class="col-lg-7">
+        <div class="eyebrow">
+          <span>✦</span>
+          Digital Book · Academic Integrity
+        </div>
+
+        <h1>
+          JEJAK<br>
+          <span>PLAGIARISME</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Memahami, Mencegah, dan Membangun Budaya Akademik
+          yang Berintegritas. Sebuah panduan untuk menulis
+          dengan jujur, berpikir mandiri, dan menghargai
+          setiap gagasan.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="#bab-1" class="btn btn-glow">
+            Mulai Membaca →
+          </a>
+
+          <a href="#daftar-isi"
+            class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
+            Lihat Daftar Isi
+          </a>
+        </div>
+
+        <div class="hero-meta mt-4">
+          NASKAH EDUKASI AKADEMIK
+          <span class="mx-2">•</span> 5 BAB
+          <span class="mx-2">•</span> BAHASA INDONESIA
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="cover-stage">
+          <div class="cover-glow"></div>
+
+          <div class="book-cover">
+            <div class="cover-spine"></div>
+            <div class="cover-kicker">
+              PANDUAN INTEGRITAS AKADEMIK
+            </div>
+            <div class="cover-title">
+              JEJAK<br>PLAGIARISME
+            </div>
+            <div class="cover-desc">
+              Memahami, mencegah, dan membangun budaya
+              akademik yang berintegritas.
+            </div>
+            <div class="cover-author">
+              SITI WULAN DANI
+            </div>
+          </div>
+
+          <div class="floating-note">
+            <strong>Write your own story.</strong>
+            Orisinalitas dimulai dari kejujuran.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- STATISTIK BUKU -->
+<section class="stat-strip">
+  <div class="container">
+    <div class="row g-3">
+
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-number">05</div>
+          <div class="stat-label">Bab Pembahasan</div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Pokok Subbab</div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Fokus Integritas</div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Ruang Gagasan Orisinal</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</body>
+</html>
